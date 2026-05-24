@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Re:vive Spa & Salon | NYC · Upper West Side</title>
+    <meta
+      name="description"
+      content="Re:vive Spa & Salon — luxury beauty studio at 1233 Amsterdam Ave, NYC. Hair, nails, facials, waxing, massage & more. Walk-ins welcome."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =============================================
+       RESET & ROOT
+    ============================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --black: #0a0a0a;
+        --dark: #141414;
+        --charcoal: #2c2c2c;
+        --cream: #faf7f2;
+        --warm: #f2ede6;
+        --gold: #c9a96e;
+        --gold-light: #dfc08a;
+        --gold-pale: rgba(201, 169, 110, 0.15);
+        --gold-border: rgba(201, 169, 110, 0.28);
+        --rose: #7a4f47;
+        --text: #444;
+        --muted: #888;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: "Raleway", sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* =============================================
+       UTILITY
+    ============================================= */
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .eyebrow {
+        display: block;
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .divider-gold {
+        display: block;
+        width: 48px;
+        height: 1px;
+        background: var(--gold);
+        margin: 1.4rem 0;
+      }
+      .divider-gold.center {
+        margin: 1.4rem auto;
+      }
+
+      /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.85s ease, transform 0.85s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .delay-1 {
+        transition-delay: 0.12s;
+      }
+      .delay-2 {
+        transition-delay: 0.24s;
+      }
+      .delay-3 {
+        transition-delay: 0.36s;
+      }
+      .delay-4 {
+        transition-delay: 0.48s;
+      }
+
+      /* =============================================
+       NAVIGATION
+    ============================================= */
+      #nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.6rem 2.5rem;
+        transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+      }
+
+      #nav.scrolled {
+        background: rgba(10, 10, 10, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 1rem 2.5rem;
+        box-shadow: 0 1px 0 var(--gold-border);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .nav-logo img {
+        height: 52px;
+        width: auto;
+        display: block;
+        transition: opacity 0.25s;
+      }
+      .nav-logo:hover img {
+        opacity: 0.85;
+      }
+      #nav.scrolled .nav-logo img {
+        height: 44px;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        align-items: center;
+        gap: 2.4rem;
+      }
+
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.78);
+        text-decoration: none;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        transition: color 0.25s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+
+      .nav-book {
+        background: var(--gold) !important;
+        color: var(--black) !important;
+        padding: 0.55rem 1.4rem !important;
+        font-weight: 700 !important;
+        transition: background 0.25s !important;
+      }
+      .nav-book:hover {
+        background: var(--gold-light) !important;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 4px;
+        background: none;
+        border: none;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 1px;
+        background: #fff;
+        transition: all 0.3s;
+      }
+
+      /* Mobile nav overlay */
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 800;
+        background: rgba(10, 10, 10, 0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+      }
+      .mobile-nav.open {
+        display: flex;
+      }
+      .mobile-nav a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 400;
+        transition: color 0.25s;
+      }
+      .mobile-nav a:hover {
+        color: var(--gold);
+      }
+      .mobile-nav .close-btn {
+        position: absolute;
+        top: 1.5rem;
+        right: 2rem;
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+
+      /* =============================================
+       HERO
+    ============================================= */
+      .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 680px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url("pictures/img-12.png");
+        background-size: cover;
+        background-position: center 30%;
+        animation: kZoom 22s ease-in-out infinite alternate;
+      }
+
+      @keyframes kZoom {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.08);
+        }
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          160deg,
+          rgba(10, 10, 10, 0.88) 0%,
+          rgba(10, 10, 10, 0.55) 55%,
+          rgba(10, 10, 10, 0.75) 100%
+        );
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+        max-width: 820px;
+        padding: 0 2rem;
+        animation: heroIn 1.3s ease both;
+      }
+
+      @keyframes heroIn {
+        from {
+          opacity: 0;
+          transform: translateY(36px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-eyebrow {
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.6rem;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 7.5vw, 5.8rem);
+        font-weight: 400;
+        line-height: 1.08;
+        margin-bottom: 1.6rem;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+
+      .hero-sub {
+        font-size: 0.82rem;
+        font-weight: 400;
+        letter-spacing: 3px;
+        color: rgba(255, 255, 255, 0.65);
+        margin-bottom: 3rem;
+        text-transform: uppercase;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-gold {
+        display: inline-block;
+        background: var(--gold);
+        color: var(--black);
+        padding: 1rem 2.6rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.25s, transform 0.25s;
+      }
+      .btn-gold:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        display: inline-block;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        color: #fff;
+        padding: 1rem 2.6rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: border-color 0.25s, color 0.25s, transform 0.25s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        transform: translateY(-2px);
+      }
+
+      .hero-scroll-hint {
+        position: absolute;
+        bottom: 2.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.58rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+      }
+
+      .scroll-bar {
+        width: 1px;
+        height: 52px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        animation: scrollPulse 2.2s ease-in-out infinite;
+      }
+
+      @keyframes scrollPulse {
+        0% {
+          opacity: 0;
+          transform: scaleY(0);
+          transform-origin: top;
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1);
+          transform-origin: top;
+        }
+        100% {
+          opacity: 0;
+          transform: scaleY(1);
+          transform-origin: bottom;
+        }
+      }
+
+      /* =============================================
+       INFO BAR
+    ============================================= */
+      .info-bar {
+        background: var(--black);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--gold-border);
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.9rem 2rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.68rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .info-item:last-child {
+        border-right: none;
+      }
+      .info-item a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.25s;
+      }
+      .info-item a:hover {
+        color: var(--gold);
+      }
+
+      .info-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+
+      /* =============================================
+       GALLERY STRIP
+    ============================================= */
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 3px;
+        background: var(--black);
+      }
+
+      .strip-item {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+      }
+
+      .strip-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      .strip-item:hover img {
+        transform: scale(1.07);
+      }
+
+      .strip-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(201, 169, 110, 0);
+        transition: background 0.3s;
+      }
+      .strip-item:hover::after {
+        background: rgba(201, 169, 110, 0.12);
+      }
+
+      /* =============================================
+       ABOUT
+    ============================================= */
+      .about {
+        padding: 8rem 0 8rem;
+        background: var(--cream);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7rem;
+        align-items: center;
+      }
+
+      .about-visual {
+        position: relative;
+      }
+
+      .about-img-main {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+      }
+
+      .about-img-accent {
+        position: absolute;
+        bottom: -2.5rem;
+        right: -2.5rem;
+        width: 52%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border: 5px solid var(--cream);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14);
+      }
+
+      .about-text {
+        padding-right: 1rem;
+      }
+
+      .about-text h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.2rem, 4vw, 3.1rem);
+        font-weight: 400;
+        line-height: 1.18;
+        color: var(--dark);
+        margin-bottom: 1.5rem;
+      }
+      .about-text h2 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+
+      .about-text p {
+        font-size: 0.92rem;
+        color: #666;
+        line-height: 1.9;
+        margin-bottom: 1.1rem;
+      }
+
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--gold-border);
+      }
+
+      .stat-num {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 2.4rem;
+        font-weight: 600;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .stat-label {
+        display: block;
+        font-size: 0.62rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 0.5rem;
+      }
+
+      /* =============================================
+       SERVICES
+    ============================================= */
+      .services {
+        padding: 8rem 0;
+        background: var(--dark);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4.5rem;
+      }
+      .section-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.2rem, 4vw, 3rem);
+        font-weight: 400;
+        color: #fff;
+        margin-bottom: 1rem;
+      }
+      .section-header h2.dark-text {
+        color: var(--dark);
+      }
+      .section-header p {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.48);
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .section-header p.dark-p {
+        color: var(--muted);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3px;
+      }
+
+      .svc-card {
+        position: relative;
+        overflow: hidden;
+        cursor: default;
+      }
+      .svc-card.wide {
+        grid-column: span 2;
+      }
+
+      .svc-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 3 / 4;
+      }
+      .svc-card.wide .svc-card-inner {
+        aspect-ratio: 16 / 10;
+      }
+
+      .svc-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s ease;
+      }
+      .svc-card:hover img {
+        transform: scale(1.07);
+      }
+
+      .svc-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 10, 10, 0.93) 0%,
+          rgba(10, 10, 10, 0.25) 55%,
+          transparent 100%
+        );
+        transition: background 0.4s;
+      }
+      .svc-card:hover .svc-overlay {
+        background: linear-gradient(
+          to top,
+          rgba(10, 10, 10, 0.97) 0%,
+          rgba(10, 10, 10, 0.45) 65%,
+          rgba(10, 10, 10, 0.1) 100%
+        );
+      }
+
+      .svc-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2rem;
+        color: #fff;
+      }
+
+      .svc-tag {
+        font-size: 0.58rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+      }
+
+      .svc-body h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.2;
+        margin-bottom: 0;
+      }
+
+      .svc-desc {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.62);
+        line-height: 1.65;
+        max-height: 0;
+        overflow: hidden;
+        margin-top: 0;
+        transition: max-height 0.45s ease, margin-top 0.3s;
+      }
+      .svc-card:hover .svc-desc {
+        max-height: 80px;
+        margin-top: 0.6rem;
+      }
+
+      .svc-link {
+        display: inline-block;
+        font-size: 0.6rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-top: 0.8rem;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.3s 0.05s, transform 0.3s 0.05s;
+      }
+      .svc-card:hover .svc-link {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* =============================================
+       PHILOSOPHY / QUOTE SPLIT
+    ============================================= */
+      .philosophy {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 560px;
+      }
+
+      .philosophy-img {
+        position: relative;
+        overflow: hidden;
+      }
+      .philosophy-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .philosophy-text {
+        background: var(--black);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 5.5rem 5rem;
+      }
+
+      .philosophy-text blockquote {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.9rem, 3vw, 2.6rem);
+        font-weight: 400;
+        font-style: italic;
+        color: #fff;
+        line-height: 1.28;
+        margin-bottom: 2rem;
+      }
+      .philosophy-text blockquote em {
+        font-style: normal;
+        color: var(--gold);
+      }
+
+      .philosophy-text p {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.48);
+        line-height: 1.85;
+        margin-bottom: 2rem;
+      }
+
+      .philosophy-attr {
+        font-size: 0.62rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      /* =============================================
+       WHY US
+    ============================================= */
+      .why {
+        padding: 8rem 0;
+        background: var(--cream);
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 6rem;
+        align-items: center;
+      }
+
+      .why-left h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 400;
+        line-height: 1.2;
+        color: var(--dark);
+        margin-bottom: 0.8rem;
+      }
+
+      .why-left > p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 3rem;
+      }
+
+      .features {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .feature {
+        display: flex;
+        gap: 1.4rem;
+        align-items: flex-start;
+      }
+
+      .feature-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border: 1px solid var(--gold-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-size: 0.95rem;
+        flex-shrink: 0;
+      }
+
+      .feature-body h4 {
+        font-family: "Raleway", sans-serif;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.3rem;
+      }
+      .feature-body p {
+        font-size: 0.84rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .why-visual {
+        position: relative;
+      }
+      .why-visual img {
+        width: 100%;
+        height: 620px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .why-badge {
+        position: absolute;
+        bottom: -1.8rem;
+        left: -1.8rem;
+        background: var(--gold);
+        color: var(--black);
+        width: 150px;
+        height: 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+      }
+      .why-badge-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .why-badge-text {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-top: 0.4rem;
+      }
+
+      /* =============================================
+       PRICING
+    ============================================= */
+      .pricing {
+        padding: 8rem 0;
+        background: var(--dark);
+      }
+
+      .pricing-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .pricing-card {
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+      .pricing-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 36px 80px rgba(0, 0, 0, 0.6);
+      }
+      .pricing-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .pricing-note {
+        text-align: center;
+        margin-top: 2.5rem;
+        font-size: 0.74rem;
+        letter-spacing: 1.5px;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .pricing-note a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      /* =============================================
+       GALLERY
+    ============================================= */
+      .gallery {
+        padding: 8rem 0;
+        background: var(--warm);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-top: 0;
+      }
+
+      .gal-item {
+        overflow: hidden;
+        position: relative;
+      }
+      .gal-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s ease;
+      }
+      .gal-item:hover img {
+        transform: scale(1.06);
+      }
+
+      .gal-item:nth-child(1) {
+        grid-column: span 2;
+        aspect-ratio: 16 / 10;
+      }
+      .gal-item:nth-child(2) {
+        aspect-ratio: 4 / 5;
+      }
+      .gal-item:nth-child(3) {
+        aspect-ratio: 4 / 5;
+      }
+      .gal-item:nth-child(4) {
+        aspect-ratio: 4 / 5;
+      }
+      .gal-item:nth-child(5) {
+        aspect-ratio: 4 / 5;
+      }
+      .gal-item:nth-child(6) {
+        grid-column: span 2;
+        aspect-ratio: 16 / 10;
+      }
+
+      /* =============================================
+       CONTACT & HOURS
+    ============================================= */
+      .contact {
+        padding: 8rem 0;
+        background: var(--black);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 6rem;
+        align-items: start;
+      }
+
+      .contact-left h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 3.5vw, 2.9rem);
+        font-weight: 400;
+        color: #fff;
+        margin-bottom: 1.2rem;
+      }
+
+      .contact-left > p {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.48);
+        line-height: 1.85;
+        margin-bottom: 3rem;
+        max-width: 460px;
+      }
+
+      .contact-items {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+      }
+
+      .contact-item {
+        display: flex;
+        gap: 1.2rem;
+        align-items: flex-start;
+      }
+
+      .ci-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border: 1px solid var(--gold-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-size: 0.85rem;
+        flex-shrink: 0;
+      }
+
+      .ci-body {
+        font-size: 0.88rem;
+        line-height: 1.75;
+      }
+      .ci-label {
+        display: block;
+        font-size: 0.6rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      .ci-body,
+      .ci-body a {
+        color: rgba(255, 255, 255, 0.65);
+        text-decoration: none;
+      }
+      .ci-body a:hover {
+        color: var(--gold);
+      }
+
+      .hours-panel {
+        border: 1px solid var(--gold-border);
+        padding: 2.8rem;
+      }
+
+      .hours-panel h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 400;
+        color: #fff;
+        margin-bottom: 0.4rem;
+      }
+
+      .hours-divider {
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+        margin: 1.4rem 0 2rem;
+      }
+
+      .hours-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .hours-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 0.86rem;
+      }
+      .hours-list li:last-child {
+        border-bottom: none;
+      }
+      .hours-list li span:first-child {
+        color: rgba(255, 255, 255, 0.82);
+        font-weight: 500;
+      }
+      .hours-list li span:last-child {
+        color: var(--gold);
+        font-size: 0.82rem;
+      }
+
+      .drop-in {
+        margin-top: 1.8rem;
+        padding: 1.1rem 1.2rem;
+        border-left: 2px solid var(--gold);
+        background: var(--gold-pale);
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.65;
+      }
+
+      /* =============================================
+       FOOTER
+    ============================================= */
+      footer {
+        background: var(--black);
+        border-top: 1px solid var(--gold-border);
+        padding: 3.5rem 2rem;
+      }
+
+      .footer-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .footer-logo img {
+        height: 90px;
+        width: auto;
+        display: block;
+        opacity: 0.9;
+      }
+
+      .footer-tagline {
+        font-size: 0.65rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      .footer-nav {
+        display: flex;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .footer-nav a {
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+        font-size: 0.65rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        transition: color 0.25s;
+      }
+      .footer-nav a:hover {
+        color: var(--gold);
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 0.8rem;
+      }
+
+      .social-btn {
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--gold-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        font-size: 0.75rem;
+        transition: border-color 0.25s, color 0.25s;
+      }
+      .social-btn:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .footer-copy {
+        font-size: 0.68rem;
+        color: rgba(255, 255, 255, 0.2);
+        letter-spacing: 1px;
+      }
+
+      /* =============================================
+       RESPONSIVE
+    ============================================= */
+      @media (max-width: 1100px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 4rem;
+        }
+        .about-img-accent {
+          display: none;
+        }
+        .about-visual {
+          max-width: 600px;
+        }
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-badge {
+          display: none;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 4rem;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .svc-card.wide {
+          grid-column: span 1;
+        }
+        .svc-card.wide .svc-card-inner {
+          aspect-ratio: 3 / 4;
+        }
+        .philosophy {
+          grid-template-columns: 1fr;
+        }
+        .philosophy-img {
+          height: 360px;
+        }
+        .philosophy-text {
+          padding: 3.5rem 2.5rem;
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gal-item:nth-child(1),
+        .gal-item:nth-child(6) {
+          grid-column: span 1;
+        }
+        .gal-item {
+          aspect-ratio: 1 !important;
+        }
+        .pricing-wrap {
+          grid-template-columns: 1fr;
+          max-width: 580px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .strip {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .strip-item:nth-child(4),
+        .strip-item:nth-child(5) {
+          display: none;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-stats {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .info-item {
+          padding: 0.75rem 1rem;
+          font-size: 0.6rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .strip-item:nth-child(3),
+        .strip-item:nth-child(5) {
+          display: none;
+        }
+        .hero h1 {
+          font-size: 2.6rem;
+        }
+        .philosophy-text {
+          padding: 2.5rem 1.5rem;
+        }
+        .hours-panel {
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ====================================================
+     NAVIGATION
+==================================================== -->
+    <nav id="nav">
+      <a href="#home" class="nav-logo">
+        <img src="pictures/logo.png" alt="Re:vive Spa & Salon" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:2128643720" class="nav-book">Book Now</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-nav" id="mobileNav">
+      <button class="close-btn" id="mobileClose" aria-label="Close menu">
+        &#x2715;
+      </button>
+      <a href="#about" onclick="closeMobileNav()">About</a>
+      <a href="#services" onclick="closeMobileNav()">Services</a>
+      <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+      <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
+      <a href="#contact" onclick="closeMobileNav()">Contact</a>
+      <a href="tel:2128643720" style="color: var(--gold)">212.864.3720</a>
+    </div>
+
+    <!-- ====================================================
+     HERO
+==================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">
+          Revive Spa &amp; Salon &nbsp;·&nbsp; New York City
+        </p>
+        <h1>Where Beauty<br /><em>Meets Luxury</em></h1>
+        <p class="hero-sub">
+          1233 Amsterdam Ave &nbsp;·&nbsp; Upper West Side &nbsp;·&nbsp; NYC
+        </p>
+        <div class="hero-actions">
+          <a href="tel:2128643720" class="btn-gold">Book an Appointment</a>
+          <a href="#services" class="btn-ghost">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-bar"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     INFO BAR
+==================================================== -->
+    <div class="info-bar">
+      <div class="info-item">
+        <span class="info-dot"></span>
+        <a href="tel:2128643720">212.864.3720</a>
+        <a href="tel:2128642493">212.864.2493</a>
+      </div>
+      <div class="info-item">
+        <span class="info-dot"></span>
+        Mon – Sat &nbsp; 10 am – 6 pm
+      </div>
+      <div class="info-item">
+        <span class="info-dot"></span>
+        <a
+          href="https://www.instagram.com/revivespanyc/"
+          target="_blank"
+          rel="noopener"
+          >@revivespanyc</a
+        >
+      </div>
+    </div>
+
+    <!-- ====================================================
+     GALLERY STRIP (interior ambiance)
+==================================================== -->
+    <div class="strip">
+      <!-- White styling chairs + stone wall -->
+      <div class="strip-item">
+        <img src="pictures/img-11.png" alt="Salon styling chairs" />
+      </div>
+      <!-- Nail station with polish wall -->
+      <div class="strip-item">
+        <img src="pictures/img-07.png" alt="Nail station interior" />
+      </div>
+      <!-- Spa treatment room with towel swans -->
+      <div class="strip-item">
+        <img src="pictures/img-09.png" alt="Spa treatment room" />
+      </div>
+      <!-- Elegant lounge with wine + flowers -->
+      <div class="strip-item">
+        <img src="pictures/img-16.png" alt="Salon lounge" />
+      </div>
+      <!-- OPI nail polish wall -->
+      <div class="strip-item">
+        <img src="pictures/img-17.png" alt="Nail polish collection" />
+      </div>
+    </div>
+
+    <!-- ====================================================
+     ABOUT
+==================================================== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Left: images -->
+          <div class="about-visual reveal">
+            <!-- Re:vive reception sign with pink flowers -->
+            <img
+              class="about-img-main"
+              src="pictures/img-05.png"
+              alt="Re:vive Spa & Salon reception with sign"
+            />
+            <!-- Branded gift cards overlapping -->
+            <img
+              class="about-img-accent"
+              src="pictures/img-01.png"
+              alt="Re:vive branded gift cards"
+            />
+          </div>
+
+          <!-- Right: text -->
+          <div class="about-text reveal delay-2">
+            <span class="eyebrow">Our Story</span>
+            <span class="divider-gold"></span>
+            <h2>Luxury Beauty<br />in the <em>Heart of NYC</em></h2>
+
+            <p>
+              Formerly known as Eden Spa &amp; Salon, Re:vive Spa &amp; Salon is
+              under new management dedicated to providing surpassed services
+              tailored to your specific needs. With more than 15 years of
+              experience both nationally and internationally, our stylists are
+              committed to giving you the very best.
+            </p>
+
+            <p>
+              Our location near Columbia University makes world-class beauty
+              accessible. Whether you want a simple manicure, a high-end skin
+              treatment, or a full hair transformation — you will experience the
+              utmost professional care in a truly relaxing environment.
+            </p>
+
+            <p>
+              We appreciate customer loyalty and offer numerous rewards
+              programs. Students on a budget can be assured — we always offer
+              affordable pricing and special discounts throughout the year.
+            </p>
+
+            <div class="about-stats">
+              <div>
+                <span class="stat-num">15+</span>
+                <span class="stat-label">Years of Experience</span>
+              </div>
+              <div>
+                <span class="stat-num">2000+</span>
+                <span class="stat-label">Happy Clients</span>
+              </div>
+              <div>
+                <span class="stat-num">40+</span>
+                <span class="stat-label">Services Offered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     SERVICES
+==================================================== -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">What We Offer</span>
+          <span class="divider-gold center"></span>
+          <h2>Our Services</h2>
+          <p>
+            From hair to nails, facials to massage — every treatment delivered
+            with expert care and a luxury touch.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- WIDE: Hair wash / signature service -->
+          <div class="svc-card wide reveal">
+            <div class="svc-card-inner">
+              <img
+                src="pictures/img-13.png"
+                alt="Hair wash and conditioning service"
+              />
+              <div class="svc-overlay"></div>
+              <div class="svc-body">
+                <div class="svc-tag">Signature Experience</div>
+                <h3>Hair Care &amp; Color</h3>
+                <p class="svc-desc">
+                  Single &amp; double process, balayage, highlights, keratin,
+                  Brazilian straightening, relaxers, toners, and expert blow-dry
+                  styling — from $30.
+                </p>
+                <span class="svc-link">View Pricing &#8594;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Balayage result -->
+          <div class="svc-card reveal delay-1">
+            <div class="svc-card-inner">
+              <img
+                src="pictures/img-02.png"
+                alt="Ash blonde balayage hair color"
+              />
+              <div class="svc-overlay"></div>
+              <div class="svc-body">
+                <div class="svc-tag">Color</div>
+                <h3>Balayage &amp; Highlights</h3>
+                <p class="svc-desc">
+                  Sun-kissed balayage, full &amp; half-head highlights, spot
+                  highlights, and corrective color from $75.
+                </p>
+                <span class="svc-link">From $75 &#8594;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pedicure -->
+          <div class="svc-card reveal delay-2">
+            <div class="svc-card-inner">
+              <img src="pictures/img-06.png" alt="Luxury pedicure service" />
+              <div class="svc-overlay"></div>
+              <div class="svc-body">
+                <div class="svc-tag">Nails</div>
+                <h3>Pedicure</h3>
+                <p class="svc-desc">
+                  Classic pedicure from $27. Spa, French, paraffin, and gel
+                  pedicures available. Hundreds of OPI shades to choose from.
+                </p>
+                <span class="svc-link">From $27 &#8594;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manicure -->
+          <div class="svc-card reveal">
+            <div class="svc-card-inner">
+              <img
+                src="pictures/img-14.png"
+                alt="Manicure with glitter nails"
+              />
+              <div class="svc-overlay"></div>
+              <div class="svc-body">
+                <div class="svc-tag">Nails</div>
+                <h3>Manicure</h3>
+                <p class="svc-desc">
+                  Classic from $15, French from $18, Gel OPI from $40, Spa
+                  Manicure $30. Brown sugar hot cream manicure available.
+                </p>
+                <span class="svc-link">From $15 &#8594;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spa room -->
+          <div class="svc-card reveal delay-1">
+            <div class="svc-card-inner">
+              <img src="pictures/img-09.png" alt="Private spa treatment room" />
+              <div class="svc-overlay"></div>
+              <div class="svc-body">
+                <div class="svc-tag">Spa &amp; Facials</div>
+                <h3>Facials &amp; Body</h3>
+                <p class="svc-desc">
+                  Microdermabrasion, deep cleanse, skin rejuvenating, hydrating,
+                  and the signature Revive Stress Relief Facial. Body wraps
+                  &amp; scrubs too.
+                </p>
+                <span class="svc-link">From $70 &#8594;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lip swatches / makeup -->
+          <div class="svc-card reveal delay-2">
+            <div class="svc-card-inner">
+              <img
+                src="pictures/img-15.png"
+                alt="Makeup and lip color services"
+              />
+              <div class="svc-overlay"></div>
+              <div class="svc-body">
+                <div class="svc-tag">Beauty</div>
+                <h3>Makeup &amp; Lashes</h3>
+                <p class="svc-desc">
+                  Everyday makeup from $50, bridal from $75. Eyelash extensions
+                  from $90, Revive Lasesh $75. Henna tattoo available.
+                </p>
+                <span class="svc-link">From $50 &#8594;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Threading & Waxing (wide) -->
+          <div class="svc-card wide reveal delay-1">
+            <div class="svc-card-inner">
+              <img
+                src="pictures/img-16.png"
+                alt="Threading and waxing services"
+              />
+              <div class="svc-overlay"></div>
+              <div class="svc-body">
+                <div class="svc-tag">Threading &amp; Waxing</div>
+                <h3>Threading &amp; Waxing</h3>
+                <p class="svc-desc">
+                  Eyebrow threading from $11, eyebrow waxing $10, full face
+                  waxing $45. Lip, chin, neck, underarms, half arms, full legs,
+                  Brazilian &amp; more.
+                </p>
+                <span class="svc-link">From $8 &#8594;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     PHILOSOPHY / QUOTE SPLIT
+==================================================== -->
+    <section class="philosophy">
+      <!-- Reception waiting area with wooden mirror decor -->
+      <div class="philosophy-img reveal">
+        <img src="pictures/img-08.png" alt="Re:vive salon interior detail" />
+      </div>
+
+      <div class="philosophy-text reveal delay-2">
+        <span class="eyebrow">Our Philosophy</span>
+        <span class="divider-gold"></span>
+        <blockquote>"Your skin is <em>90%</em> of your selfie."</blockquote>
+        <p>
+          At Re:vive, we believe presentation matters. You can trust us to
+          always be here for you — for special occasions, for everyday beauty,
+          and for those moments when you simply deserve to feel your absolute
+          best.
+        </p>
+        <span class="philosophy-attr">— Re:vive Spa &amp; Salon NYC</span>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     WHY CHOOSE US
+==================================================== -->
+    <section class="why" id="why">
+      <div class="container">
+        <div class="why-grid">
+          <div class="why-left reveal">
+            <span class="eyebrow">Why Choose Revive</span>
+            <span class="divider-gold"></span>
+            <h2>The Re:vive Difference</h2>
+            <p>
+              We are more than a salon — we are your beauty destination in the
+              heart of New York City.
+            </p>
+
+            <div class="features">
+              <div class="feature">
+                <div class="feature-icon">&#10022;</div>
+                <div class="feature-body">
+                  <h4>15+ Years of Expert Skill</h4>
+                  <p>
+                    Our team brings national and international training to every
+                    service they perform — from precision cuts to advanced
+                    color.
+                  </p>
+                </div>
+              </div>
+              <div class="feature">
+                <div class="feature-icon">&#10022;</div>
+                <div class="feature-body">
+                  <h4>Student &amp; Loyalty Discounts</h4>
+                  <p>
+                    Located near Columbia University — we understand budgets and
+                    always offer affordable pricing and special student rates.
+                  </p>
+                </div>
+              </div>
+              <div class="feature">
+                <div class="feature-icon">&#10022;</div>
+                <div class="feature-body">
+                  <h4>Special Event Packages</h4>
+                  <p>
+                    Corporate, birthday, sorority, and event packages available
+                    at discounted rates. Call to customize your experience.
+                  </p>
+                </div>
+              </div>
+              <div class="feature">
+                <div class="feature-icon">&#10022;</div>
+                <div class="feature-body">
+                  <h4>Walk-Ins Always Welcome</h4>
+                  <p>
+                    Drop-in and emergency appointments available any time. Just
+                    call — we will be happy to take care of you.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wide salon interior shot -->
+          <div class="why-visual reveal delay-2">
+            <img
+              src="pictures/img-10.png"
+              alt="Re:vive salon interior wide view"
+            />
+            <div class="why-badge">
+              <div class="why-badge-num">NYC</div>
+              <div class="why-badge-text">Upper West Side</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     PRICING
+==================================================== -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Transparent Pricing</span>
+          <span class="divider-gold center"></span>
+          <h2>Full Menu &amp; Pricing</h2>
+          <p>
+            All prices clearly listed. No hidden fees — just honest, expert
+            service.
+          </p>
+        </div>
+
+        <div class="pricing-wrap">
+          <!-- Pricing page 1: Makeup, Eyelash, Henna, Massage + About text -->
+          <div class="pricing-card reveal delay-1">
+            <img
+              src="pictures/img-18.png"
+              alt="Re:vive Spa & Salon pricing — Makeup, Eyelash Extensions, Henna, Massage"
+            />
+          </div>
+          <!-- Pricing page 2: Salon, Spa, Threading, Facials, Hands, Feet -->
+          <div class="pricing-card reveal delay-2">
+            <img
+              src="pictures/img-19.jpg"
+              alt="Re:vive Spa & Salon pricing — Hair, Nails, Facials, Spa, Waxing"
+            />
+          </div>
+        </div>
+
+        <p class="pricing-note reveal delay-3">
+          Prices may vary. Call <a href="tel:2128643720">212.864.3720</a> for
+          current pricing or to book your appointment.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     GALLERY
+==================================================== -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" style="color: var(--rose)">Inside Re:vive</span>
+          <span class="divider-gold center"></span>
+          <h2 class="dark-text">Our Work &amp; Space</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- 1: Large — dark gold sconce interior (hero shot of space) -->
+          <div class="gal-item reveal">
+            <img
+              src="pictures/img-12.png"
+              alt="Re:vive salon — upscale styling station with gold wall sconces"
+            />
+          </div>
+          <!-- 2: Sandy blonde highlights result -->
+          <div class="gal-item reveal delay-1">
+            <img
+              src="pictures/img-04.png"
+              alt="Sandy blonde highlights hair result"
+            />
+          </div>
+          <!-- 3: "Your skin is 90% of your selfie" brand graphic -->
+          <div class="gal-item reveal delay-2">
+            <img
+              src="pictures/img-03.png"
+              alt="Your skin is 90% of your selfie"
+            />
+          </div>
+          <!-- 4: White styling chairs, stone accent wall -->
+          <div class="gal-item reveal delay-1">
+            <img
+              src="pictures/img-11.png"
+              alt="White styling chairs with stone wall"
+            />
+          </div>
+          <!-- 5: Re:vive sign on reception desk with pink plant -->
+          <div class="gal-item reveal delay-2">
+            <img
+              src="pictures/img-05.png"
+              alt="Re:vive sign at reception with pink plant"
+            />
+          </div>
+          <!-- 6: Large — elegant salon lounge with wine, flowers -->
+          <div class="gal-item reveal delay-3">
+            <img
+              src="pictures/img-16.png"
+              alt="Re:vive elegant salon lounge with wine and flowers"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     CONTACT & HOURS
+==================================================== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-left reveal">
+            <span class="eyebrow">Get in Touch</span>
+            <span class="divider-gold"></span>
+            <h2>Visit Us or<br />Book Today</h2>
+            <p>
+              Walk-ins are always welcome, or call to schedule your appointment.
+              We would love to take care of you — no matter the occasion.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="ci-icon">&#128205;</div>
+                <div class="ci-body">
+                  <span class="ci-label">Address</span>
+                  1233 Amsterdam Avenue<br />New York, NY 10027<br />
+                  <small
+                    style="color: rgba(255, 255, 255, 0.35); font-size: 0.75rem"
+                    >Near Columbia University</small
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon">&#128222;</div>
+                <div class="ci-body">
+                  <span class="ci-label">Phone</span>
+                  <a href="tel:2128643720">212.864.3720</a>
+                  &nbsp;&middot;&nbsp;
+                  <a href="tel:2128642493">212.864.2493</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon">&#9993;</div>
+                <div class="ci-body">
+                  <span class="ci-label">Email</span>
+                  <a href="mailto:info@revivenewyorkcity.com"
+                    >info@revivenewyorkcity.com</a
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon">&#128247;</div>
+                <div class="ci-body">
+                  <span class="ci-label">Instagram</span>
+                  <a
+                    href="https://www.instagram.com/revivespanyc/"
+                    target="_blank"
+                    rel="noopener"
+                    >@revivespanyc</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal delay-2">
+            <div class="hours-panel">
+              <h3>Hours of Operation</h3>
+              <div class="hours-divider"></div>
+              <ul class="hours-list">
+                <li>
+                  <span>Monday – Saturday</span>
+                  <span>10:00 am – 6:00 pm</span>
+                </li>
+              </ul>
+              <div class="drop-in">
+                We have drop-in and emergency appointments — just give us a call
+                and we will be happy to take care of you right away!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+     FOOTER
+==================================================== -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img src="pictures/logo.png" alt="Re:vive Spa & Salon" />
+        </div>
+
+        <div class="footer-tagline">
+          1233 Amsterdam Avenue &nbsp;·&nbsp; New York, NY 10027
+        </div>
+
+        <nav class="footer-nav">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials">
+          <a
+            href="https://www.instagram.com/revivespanyc/"
+            target="_blank"
+            rel="noopener"
+            class="social-btn"
+            aria-label="Instagram"
+            >IG</a
+          >
+          <a href="tel:2128643720" class="social-btn" aria-label="Call us"
+            >&#9742;</a
+          >
+          <a
+            href="mailto:info@revivenewyorkcity.com"
+            class="social-btn"
+            aria-label="Email us"
+            >&#9993;</a
+          >
+        </div>
+
+        <div class="footer-copy">
+          &copy; 2026 Re:vive Spa &amp; Salon NYC &nbsp;&middot;&nbsp; All
+          Rights Reserved
+        </div>
+      </div>
+    </footer>
+
+    <!-- ====================================================
+     SCRIPTS
+==================================================== -->
+    <script>
+      // ── Sticky nav ──
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () => {
+        nav.classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      // ── Mobile menu ──
+      const mobileNav = document.getElementById("mobileNav");
+      const hamburger = document.getElementById("hamburger");
+      const mobileClose = document.getElementById("mobileClose");
+
+      hamburger.addEventListener("click", () => {
+        mobileNav.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+
+      function closeMobileNav() {
+        mobileNav.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      mobileClose.addEventListener("click", closeMobileNav);
+      mobileNav.addEventListener("click", (e) => {
+        if (e.target === mobileNav) closeMobileNav();
+      });
+
+      // ── Scroll reveal ──
+      const revealEls = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealEls.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
